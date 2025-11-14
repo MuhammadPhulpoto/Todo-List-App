@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        height: 90vh;
+        background: #252323;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+      }
+
+      h1 {
+        color: white;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+      }
+
+      input {
+        border-radius: 5px;
+        width: 230px;
+        height: 25px;
+      }
+
+      .btn {
+        background-color: #f5ee62;
+        border-radius: 30px;
+        width: 100px;
+        height: 40px;
+      }
+
+      input {
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+      }
+
+      ul {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      li {
+        list-style: none;
+        color: white;
+        font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+          "Lucida Sans", Arial, sans-serif;
+      }
+
+      .addingTodoBtnSection {
+        position: relative;
+        margin-bottom: 20px;
+      }
+
+      .deleteBtnStyle {
+        background-color: #f5ee62;
+        border-radius: 30px;
+        width: 70px;
+        height: 40px;
+    }
+
+
+      .lineThrough {
+        text-decoration: line-through;
+      }
+
+    </style>
+  </head>
+  <body>
+    <h1>Todo List</h1>
+    <br />
+    <form>
+      <div class="addingTodoBtnSection">
+        <input type="text" id="inputValue" />
+        <button class="btn" type="button">Add Todo</button>
+      </div>
+      <section class="todo-lists-elem">
+        <ul class="itemUL"></ul>
+      </section>
+    </form>
+
+    <script>
+      let input = document.getElementById("inputValue");
+      let addBtn = document.querySelector(".btn");
+      let newTodosSection = document.querySelector(".todo-lists-elem");
+      let ul = document.querySelector(".itemUL");
+      let deleteBtn;
+      let updateBtn;
+      let newLi;
+      let nprompt;
+
+      let newItemHTML = () => {
+        let allLIs = ul.querySelectorAll("li");
+        for (const element of allLIs) {
+          if (element.innerText === input.value) {
+            alert("Duplicate Todo Text found");
+            return;
+          }
+        }
+        newLi = document.createElement("li");
+        let newDiv = document.createElement("div");
+        newLi.innerText = input.value;
+        ul.append(newDiv);
+        newDiv.append(newLi);
+        deleteBtn = document.createElement("button");
+        updateBtn = document.createElement("button");
+        deleteBtn.innerText = "Delete";
+        deleteBtn.classList.add("deleteBtnStyle");
+        deleteBtn.type = "button";
+        newDiv.append(deleteBtn);
+        updateBtn.innerText = "Update";
+        updateBtn.type = "button";
+        newDiv.append(updateBtn);
+        updateBtn.classList.add("deleteBtnStyle");
+
+        newLi.addEventListener("click", (e) => {
+          let parentNode = e.target.parentNode;
+          let li = parentNode.querySelector("li");
+          li.classList.toggle("lineThrough");
+        });
+
+        updateBtn.addEventListener("click", (e) => {
+          nprompt = prompt(
+            "Please enter what you want to update it to"
+          );
+
+          let parentNode = e.target.parentNode;
+          let li = parentNode.querySelector("li");
+          li.innerText = nprompt;
+        });
+        deleteBtn.addEventListener("click", (e) => {
+          let parentNode = e.target.parentNode;
+          parentNode.remove();
+        });
+      };
+      let addTodoFunction = () => {
+        newItemHTML();
+      };
+
+      addBtn.addEventListener("click", addTodoFunction);
+    </script>
+  </body>
+</html>
